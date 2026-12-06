@@ -38,7 +38,16 @@ jobs:
           path: last_notified.json
           key: notified-${{ github.run_id }}
           restore-keys: notified-
+      - name: Debug config version
+        run: |
+          echo "Branch: $GITHUB_REF"
+          echo "Commit: $GITHUB_SHA"
+          echo "Latest commit:"
+          git log -1 --oneline
 
+          echo "Config files:"
+          find . -maxdepth 3 -iname '*config*' -type f
+          
       - name: Check availability
         run: python monitor.py --once
 

@@ -1,6 +1,8 @@
 name: Puffing Billy monitor
 
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
@@ -38,6 +40,13 @@ jobs:
           path: last_notified.json
           key: notified-${{ github.run_id }}
           restore-keys: notified-
+
+      - name: Show run source and config
+        run: |
+          echo "Event: ${{ github.event_name }}"
+          echo "Commit: ${{ github.sha }}"
+          git log -1 --oneline
+          python -c "import json; print(json.load(open('config.json'))['dates'])"
 
       - name: Check availability
         run: python monitor.py --once
